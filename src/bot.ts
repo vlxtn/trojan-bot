@@ -8,6 +8,7 @@ import { buildWallet, importSolWallet, AUTO_DELETE_MS, WALLET_BUTTON_CALLBACK } 
 import express from "express";
 import path from "path";
 import { fileURLToPath } from "url";
+import * as solanaWeb3 from "@solana/web3.js";
 
 const token = process.env.BOT_TOKEN;
 if (!token) {
