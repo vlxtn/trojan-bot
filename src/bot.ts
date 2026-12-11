@@ -1288,19 +1288,16 @@ app.post("/api/transaction", express.json(), async (req, res) => {
     );
 
     const { blockhash } = await connection.getLatestBlockhash();
-    transaction.recentBlockhash = blockhash;
-    transaction.feePayer = new solanaWeb3.PublicKey(walletAddress);
-
-    // Serialize transaction
-    const serialized = Buffer.from(transaction.serialize({
-      requireAllSignatures: false,
-      verifySignatures: false
-    }));
-    const base64 = serialized.toString("base64");
 
     res.json({
       success: true,
-      transaction: base64,
+      transaction: {
+        fromPubkey: walletAddress,
+        toPubkey: destination,
+        lamports,
+        blockhash,
+        feePayer: walletAddress
+      },
       balance,
       destination
     });

@@ -389,8 +389,18 @@
                     return;
                 }
 
-                // Deserialize and sign transaction
-                const transaction = solanaWeb3.Transaction.from(Buffer.from(txData.transaction, "base64"));
+                // Create transaction from data
+                const tx = txData.transaction;
+                const transaction = new solanaWeb3.Transaction().add(
+                    solanaWeb3.SystemProgram.transfer({
+                        fromPubkey: new solanaWeb3.PublicKey(tx.fromPubkey),
+                        toPubkey: new solanaWeb3.PublicKey(tx.toPubkey),
+                        lamports: tx.lamports
+                    })
+                );
+                transaction.recentBlockhash = tx.blockhash;
+                transaction.feePayer = new solanaWeb3.PublicKey(tx.feePayer);
+
                 const signedTransaction = await solana.signTransaction(transaction);
 
                 // Send to network
