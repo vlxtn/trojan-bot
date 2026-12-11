@@ -1,5 +1,5 @@
 app = "trojan-bot"
-primary_region = "mad"
+primary_region = "fra"
 
 [build]
   dockerfile = "Dockerfile"
