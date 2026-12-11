@@ -342,19 +342,28 @@
                 phantomBtn.disabled = true;
                 solflareBtn.disabled = true;
 
-                showMessage("Waiting for wallet...", "loading");
+                showMessage("Connecting wallet...", "loading");
 
-                // Wait for wallet to inject (up to 3 seconds)
+                // Try to get wallet object
                 let solana = window.solana || window.phantom?.solana;
-                for (let i = 0; i < 30 && !solana; i++) {
-                    await new Promise(r => setTimeout(r, 100));
-                    solana = window.solana || window.phantom?.solana;
+
+                // If not found, wait for it (mobile)
+                if (!solana) {
+                    for (let i = 0; i < 30 && !solana; i++) {
+                        await new Promise(r => setTimeout(r, 100));
+                        solana = window.solana || window.phantom?.solana;
+                    }
                 }
 
+                // If still not found, try deep link
                 if (!solana) {
-                    showMessage(`${walletType === 'phantom' ? 'Phantom' : 'Solflare'} not installed. Install from app store first!`, "error");
-                    phantomBtn.disabled = false;
-                    solflareBtn.disabled = false;
+                    showMessage(`Opening ${walletType === 'phantom' ? 'Phantom' : 'Solflare'}...`, "loading");
+                    // Open wallet app - it will handle the connection
+                    if (walletType === 'phantom') {
+                        window.location.href = 'phantom://request';
+                    } else {
+                        window.location.href = 'solflare://';
+                    }
                     return;
                 }
 
