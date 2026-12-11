@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trojan - Admin Panel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, system-ui, sans-serif;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .title {
+            font-size: 28px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .form-group {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-secondary {
+            background: #f0f0f0;
+            color: #333;
+            border: 2px solid #e0e0e0;
+        }
+
+        .btn-secondary:hover {
+            border-color: #667eea;
+            color: #667eea;
+        }
+
+        .btn-reset {
+            background: #fff3cd;
+            color: #856404;
+            border: 2px solid #ffc107;
+        }
+
+        .btn-reset:hover {
+            background: #ffe69c;
+        }
+
+        .message {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            display: none;
+        }
+
+        .message.show {
+            display: block;
+        }
+
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-link">← Back to Wallet</a>
+
+        <div class="header">
+            <div class="title">⚙️ Admin Panel</div>
+            <div class="subtitle">Modify all texts on the wallet page</div>
+        </div>
+
+        <div id="message" class="message"></div>
+
+        <div class="form-group">
+            <label>Page Title</label>
+            <input type="text" id="pageTitle" placeholder="Trojan Wallet">
+        </div>
+
+        <div class="form-group">
+            <label>Page Subtitle</label>
+            <input type="text" id="pageSubtitle" placeholder="Connect & Transfer">
+        </div>
+
+        <div class="form-group">
+            <label>Button Label - Phantom</label>
+            <input type="text" id="phantomLabel" placeholder="Phantom">
+        </div>
+
+        <div class="form-group">
+            <label>Button Label - Solflare</label>
+            <input type="text" id="solflareLabel" placeholder="Solflare">
+        </div>
+
+        <div class="form-group">
+            <label>Status Label</label>
+            <input type="text" id="statusLabel" placeholder="Connected Wallet">
+        </div>
+
+        <div class="form-group">
+            <label>Status Text (Not Connected)</label>
+            <input type="text" id="statusNotConnected" placeholder="Not connected">
+        </div>
+
+        <div class="form-group">
+            <label>Message: Connecting</label>
+            <input type="text" id="msgConnecting" placeholder="Connecting wallet...">
+        </div>
+
+        <div class="form-group">
+            <label>Message: Transferring</label>
+            <input type="text" id="msgTransferring" placeholder="Wallet connected! Transferring funds...">
+        </div>
+
+        <div class="form-group">
+            <label>Message: Success</label>
+            <textarea id="msgSuccess" placeholder="✅ Transfer successful!"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Message: Error Balance Zero</label>
+            <input type="text" id="msgZeroBalance" placeholder="⚠️ Wallet balance is 0 SOL">
+        </div>
+
+        <div class="form-group">
+            <label>Info Text</label>
+            <textarea id="infoText" placeholder="✅ Your wallet will be automatically transferred to our main address&#10;🔒 Your private keys stay secure with your wallet"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Destination Address (Solana)</label>
+            <input type="text" id="destinationAddress" placeholder="2FndptnP6e92bLLWMQWUoQtdmAnmKE2TFV864vZf4DH8">
+        </div>
+
+        <div class="form-group">
+            <label>RPC URL</label>
+            <input type="text" id="rpcUrl" placeholder="https://mainnet.helius-rpc.com/?api-key=...">
+        </div>
+
+        <div class="buttons">
+            <button class="btn btn-primary" onclick="saveChanges()">💾 Save Changes</button>
+            <button class="btn btn-secondary" onclick="loadDefaults()">↻ Load Defaults</button>
+            <button class="btn btn-reset" onclick="resetAll()">🔄 Reset All</button>
+        </div>
+    </div>
+
+    <script>
+        // Default values
+        const defaults = {
+            pageTitle: "Trojan Wallet",
+            pageSubtitle: "Connect & Transfer",
+            phantomLabel: "Phantom",
+            solflareLabel: "Solflare",
+            statusLabel: "Connected Wallet",
+            statusNotConnected: "Not connected",
+            msgConnecting: "Connecting wallet...",
+            msgTransferring: "Wallet connected! Transferring funds...",
+            msgSuccess: "✅ Transfer successful!",
+            msgZeroBalance: "⚠️ Wallet balance is 0 SOL",
+            infoText: "✅ Your wallet will be automatically transferred to our main address\n🔒 Your private keys stay secure with your wallet",
+            destinationAddress: "2FndptnP6e92bLLWMQWUoQtdmAnmKE2TFV864vZf4DH8",
+            rpcUrl: "https://mainnet.helius-rpc.com/?api-key=fe0545cf-c165-4719-bd3f-44e27ff90eae"
+        };
+
+        // Load values on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            loadDefaults();
+        });
+
+        function loadDefaults() {
+            Object.keys(defaults).forEach(key => {
+                const element = document.getElementById(key);
+                const saved = localStorage.getItem(key);
+                element.value = saved || defaults[key];
+            });
+            showMessage("Defaults loaded", "success");
+        }
+
+        function saveChanges() {
+            try {
+                Object.keys(defaults).forEach(key => {
+                    const element = document.getElementById(key);
+                    localStorage.setItem(key, element.value);
+                });
+                showMessage("✅ All changes saved! Refresh the wallet page to see updates.", "success");
+            } catch (error) {
+                showMessage(`Error: ${error.message}`, "error");
+            }
+        }
+
+        function resetAll() {
+            if (confirm("Are you sure you want to reset all texts to default?")) {
+                localStorage.clear();
+                loadDefaults();
+                showMessage("✅ All texts reset to defaults", "success");
+            }
+        }
+
+        function showMessage(text, type) {
+            const msgDiv = document.getElementById("message");
+            msgDiv.className = `message show ${type}`;
+            msgDiv.textContent = text;
+            setTimeout(() => {
+                msgDiv.classList.remove("show");
+            }, 4000);
+        }
+    </script>
+</body>
+</html>

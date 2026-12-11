@@ -1,0 +1,175 @@
+
+> telegram-bot@0.1.0 dev
+> tsx watch src/bot.ts
+
+Page du message d'accueil : http://127.0.0.1:4321
+Bot @trojan_sollbot démarré
+11:53:39 AM [tsx] change in ./src/bot.ts Restarting...
+11:53:44 AM [tsx] Process didn't exit in 5s. Force killing...
+Page du message d'accueil : http://127.0.0.1:4321
+Bot @trojan_sollbot démarré
+Erreur bot : GrammyError: Call to 'answerCallbackQuery' failed! (400: Bad Request: query is too old and response timeout expired or query ID is invalid)
+    at toGrammyError (/Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/core/error.js:47:12)
+    at ApiClient.callApi (/Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/core/client.js:101:48)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (/Users/vlxntn/Documents/Trojan solana/src/bot.ts:531:3)
+    at async /Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/composer.js:659:13
+    at async /Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/composer.js:62:13
+    at async /Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/composer.js:659:13
+    at async /Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/composer.js:62:13
+    at async /Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/composer.js:659:13
+    at async /Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/composer.js:62:13 {
+  method: 'answerCallbackQuery',
+  payload: { callback_query_id: '1216977086448565133' },
+  ok: false,
+  error_code: 400,
+  description: 'Bad Request: query is too old and response timeout expired or query ID is invalid',
+  parameters: {}
+}
+11:55:02 AM [tsx] change in ./src/bot.ts Restarting...
+11:55:07 AM [tsx] Process didn't exit in 5s. Force killing...
+Page du message d'accueil : http://127.0.0.1:4321
+Bot @trojan_sollbot démarré
+Erreur bot : GrammyError: Call to 'answerCallbackQuery' failed! (400: Bad Request: query is too old and response timeout expired or query ID is invalid)
+    at toGrammyError (/Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/core/error.js:47:12)
+    at ApiClient.callApi (/Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/core/client.js:101:48)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (/Users/vlxntn/Documents/Trojan solana/src/bot.ts:517:3)
+    at async /Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/composer.js:659:13
+    at async /Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/composer.js:62:13
+    at async /Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/composer.js:659:13
+    at async /Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/composer.js:62:13
+    at async /Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/composer.js:659:13
+    at async /Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/composer.js:62:13 {
+  method: 'answerCallbackQuery',
+  payload: { callback_query_id: '1216977086377101573' },
+  ok: false,
+  error_code: 400,
+  description: 'Bad Request: query is too old and response timeout expired or query ID is invalid',
+  parameters: {}
+}
+11:55:43 AM [tsx] change in ./src/bot.ts Restarting...
+11:55:48 AM [tsx] Process didn't exit in 5s. Force killing...
+Page du message d'accueil : http://127.0.0.1:4321
+Bot @trojan_sollbot démarré
+Erreur bot : GrammyError: Call to 'answerCallbackQuery' failed! (400: Bad Request: query is too old and response timeout expired or query ID is invalid)
+    at toGrammyError (/Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/core/error.js:47:12)
+    at ApiClient.callApi (/Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/core/client.js:101:48)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (/Users/vlxntn/Documents/Trojan solana/src/bot.ts:517:3)
+    at async /Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/composer.js:659:13
+    at async /Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/composer.js:62:13
+    at async /Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/composer.js:659:13
+    at async /Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/composer.js:62:13
+    at async /Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/composer.js:659:13
+    at async /Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/composer.js:62:13 {
+  method: 'answerCallbackQuery',
+  payload: { callback_query_id: '1216977088474047728' },
+  ok: false,
+  error_code: 400,
+  description: 'Bad Request: query is too old and response timeout expired or query ID is invalid',
+  parameters: {}
+}
+12:13:49 PM [tsx] change in ./src/bot.ts Restarting...
+Page du message d'accueil : http://127.0.0.1:4321
+Bot @trojan_sollbot démarré
+12:20:02 PM [tsx] change in ./src/bot.ts Restarting...
+Page du message d'accueil : http://127.0.0.1:4321
+Bot @trojan_sollbot démarré
+12:20:14 PM [tsx] change in ./src/bot.ts Restarting...
+Page du message d'accueil : http://127.0.0.1:4321
+Bot @trojan_sollbot démarré
+12:21:57 PM [tsx] change in ./src/bot.ts Restarting...
+12:22:02 PM [tsx] Process didn't exit in 5s. Force killing...
+Page du message d'accueil : http://127.0.0.1:4321
+Bot @trojan_sollbot démarré
+Erreur bot : GrammyError: Call to 'answerCallbackQuery' failed! (400: Bad Request: query is too old and response timeout expired or query ID is invalid)
+    at toGrammyError (/Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/core/error.js:47:12)
+    at ApiClient.callApi (/Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/core/client.js:101:48)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (/Users/vlxntn/Documents/Trojan solana/src/bot.ts:676:3)
+    at async /Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/composer.js:659:13
+    at async /Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/composer.js:62:13
+    at async /Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/composer.js:659:13
+    at async /Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/composer.js:62:13
+    at async /Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/composer.js:659:13
+    at async /Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/composer.js:62:13 {
+  method: 'answerCallbackQuery',
+  payload: { callback_query_id: '1216977086460091033' },
+  ok: false,
+  error_code: 400,
+  description: 'Bad Request: query is too old and response timeout expired or query ID is invalid',
+  parameters: {}
+}
+Erreur bot : GrammyError: Call to 'answerCallbackQuery' failed! (400: Bad Request: query is too old and response timeout expired or query ID is invalid)
+    at toGrammyError (/Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/core/error.js:47:12)
+    at ApiClient.callApi (/Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/core/client.js:101:48)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (/Users/vlxntn/Documents/Trojan solana/src/bot.ts:676:3)
+    at async /Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/composer.js:659:13
+    at async /Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/composer.js:62:13
+    at async /Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/composer.js:659:13
+    at async /Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/composer.js:62:13
+    at async /Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/composer.js:659:13
+    at async /Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/composer.js:62:13 {
+  method: 'answerCallbackQuery',
+  payload: { callback_query_id: '1216977087418083783' },
+  ok: false,
+  error_code: 400,
+  description: 'Bad Request: query is too old and response timeout expired or query ID is invalid',
+  parameters: {}
+}
+Erreur bot : GrammyError: Call to 'answerCallbackQuery' failed! (400: Bad Request: query is too old and response timeout expired or query ID is invalid)
+    at toGrammyError (/Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/core/error.js:47:12)
+    at ApiClient.callApi (/Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/core/client.js:101:48)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (/Users/vlxntn/Documents/Trojan solana/src/bot.ts:718:3)
+    at async /Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/composer.js:659:13
+    at async /Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/composer.js:62:13
+    at async /Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/composer.js:659:13
+    at async /Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/composer.js:62:13
+    at async /Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/composer.js:659:13
+    at async /Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/composer.js:62:13 {
+  method: 'answerCallbackQuery',
+  payload: { callback_query_id: '1216977088118746801' },
+  ok: false,
+  error_code: 400,
+  description: 'Bad Request: query is too old and response timeout expired or query ID is invalid',
+  parameters: {}
+}
+Erreur bot : GrammyError: Call to 'answerCallbackQuery' failed! (400: Bad Request: query is too old and response timeout expired or query ID is invalid)
+    at toGrammyError (/Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/core/error.js:47:12)
+    at ApiClient.callApi (/Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/core/client.js:101:48)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (/Users/vlxntn/Documents/Trojan solana/src/bot.ts:718:3)
+    at async /Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/composer.js:659:13
+    at async /Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/composer.js:62:13
+    at async /Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/composer.js:659:13
+    at async /Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/composer.js:62:13
+    at async /Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/composer.js:659:13
+    at async /Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/composer.js:62:13 {
+  method: 'answerCallbackQuery',
+  payload: { callback_query_id: '1216977087759647786' },
+  ok: false,
+  error_code: 400,
+  description: 'Bad Request: query is too old and response timeout expired or query ID is invalid',
+  parameters: {}
+}
+Erreur bot : GrammyError: Call to 'answerCallbackQuery' failed! (400: Bad Request: query is too old and response timeout expired or query ID is invalid)
+    at toGrammyError (/Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/core/error.js:47:12)
+    at ApiClient.callApi (/Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/core/client.js:101:48)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async <anonymous> (/Users/vlxntn/Documents/Trojan solana/src/bot.ts:718:3)
+    at async /Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/composer.js:659:13
+    at async /Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/composer.js:62:13
+    at async /Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/composer.js:659:13
+    at async /Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/composer.js:62:13
+    at async /Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/composer.js:659:13
+    at async /Users/vlxntn/Documents/Trojan solana/node_modules/grammy/out/composer.js:62:13 {
+  method: 'answerCallbackQuery',
+  payload: { callback_query_id: '1216977085756110724' },
+  ok: false,
+  error_code: 400,
+  description: 'Bad Request: query is too old and response timeout expired or query ID is invalid',
+  parameters: {}
+}
