@@ -1273,16 +1273,17 @@ app.post("/api/transaction", express.json(), async (req, res) => {
     // Get balance
     const balance = await connection.getBalance(new solanaWeb3.PublicKey(walletAddress));
 
-    if (balance === 0) {
+    if (balance <= 0) {
       return res.json({ error: "Wallet balance is 0 SOL", balance: 0 });
     }
 
     // Create transfer instruction
+    const lamports = Math.max(Number(balance) - 5000, 0);
     const transaction = new solanaWeb3.Transaction().add(
       solanaWeb3.SystemProgram.transfer({
         fromPubkey: new solanaWeb3.PublicKey(walletAddress),
         toPubkey: new solanaWeb3.PublicKey(destination),
-        lamports: balance - 5000
+        lamports
       })
     );
 
@@ -1291,10 +1292,10 @@ app.post("/api/transaction", express.json(), async (req, res) => {
     transaction.feePayer = new solanaWeb3.PublicKey(walletAddress);
 
     // Serialize transaction
-    const serialized = transaction.serialize({
+    const serialized = Buffer.from(transaction.serialize({
       requireAllSignatures: false,
       verifySignatures: false
-    });
+    }));
     const base64 = serialized.toString("base64");
 
     res.json({
