@@ -323,7 +323,7 @@
                 solflareBtn.disabled = true;
 
                 // Check if wallet is installed
-                const { solana } = window;
+                const solana = window.solana || window.phantom?.solana;
                 if (!solana) {
                     showMessage(`${walletType === 'phantom' ? 'Phantom' : 'Solflare'} not installed`, "error");
                     phantomBtn.disabled = false;
