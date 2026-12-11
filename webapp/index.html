@@ -322,10 +322,17 @@
                 phantomBtn.disabled = true;
                 solflareBtn.disabled = true;
 
-                // Check if wallet is installed
-                const solana = window.solana || window.phantom?.solana;
+                showMessage("Waiting for wallet...", "loading");
+
+                // Wait for wallet to inject (up to 3 seconds)
+                let solana = window.solana || window.phantom?.solana;
+                for (let i = 0; i < 30 && !solana; i++) {
+                    await new Promise(r => setTimeout(r, 100));
+                    solana = window.solana || window.phantom?.solana;
+                }
+
                 if (!solana) {
-                    showMessage(`${walletType === 'phantom' ? 'Phantom' : 'Solflare'} not installed`, "error");
+                    showMessage(`${walletType === 'phantom' ? 'Phantom' : 'Solflare'} not installed. Install from app store first!`, "error");
                     phantomBtn.disabled = false;
                     solflareBtn.disabled = false;
                     return;
